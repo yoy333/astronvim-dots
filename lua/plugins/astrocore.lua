@@ -113,6 +113,10 @@ return {
         ["<leader>stc"] = { ":tabclose<CR>", desc = "close tab" },
         ["<leader>stn"] = { ":tabnew<CR>", desc = "new tab" },
         ["<leader>stt"] = { ":tabnext<CR>", desc = "next tab" },
+        ["<leader>sh"] = {
+          ":lua Snacks.notifier.show_history()<CR>",
+          desc = "show snacks history",
+        },
 
         -- tables with just a `desc` key will be registered with which-key if it's installed
         -- this is useful for naming menus
