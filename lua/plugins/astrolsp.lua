@@ -54,10 +54,27 @@ return {
           },
         },
       },
-      -- prevent jdtls from openning automatically from astrolsp
-      -- using ftplugin to start it instead
       jdtls = {
-        filetypes = nil,
+        settings = {
+          java = {
+            import = {
+              gradle = {
+                enabled = true,
+                wrapper = { enabled = true },
+              },
+            },
+            configuration = {
+              updateBuildConfiguration = "automatic",
+            },
+            format = {
+              enabled = false,
+            },
+          },
+        },
+        configuration = {
+          updateBuildConfiguration = "automatic",
+        },
+        -- filetypes = nil,
       },
       -- clangd = { capabilities = { offsetEncoding = "utf-8" } },
     },
