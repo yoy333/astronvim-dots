@@ -62,6 +62,7 @@ return {
         vim.fn.system("jupytext --to py:percent " .. file_path)
       end,
       desc = "Export to script",
+      ft = "quarto",
     },
     {
       "<Localleader>en",
