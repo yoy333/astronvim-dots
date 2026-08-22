@@ -52,6 +52,9 @@ return {
               diagnosticMode = "workspace",
             },
           },
+          python = {
+            venvPath = "/home/colin-doherty/.venvs/",
+          },
         },
       },
       jdtls = {
