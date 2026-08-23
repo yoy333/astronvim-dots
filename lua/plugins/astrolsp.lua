@@ -46,10 +46,11 @@ return {
     config = {
       -- python lsp that I can also use the directory of the working file
       basedpyright = {
+        cmd_env = { NODE_OPTIONS = "--max-old-space-size=4096" },
         settings = {
           basedpyright = {
             analysis = {
-              diagnosticMode = "workspace",
+              diagnosticMode = "openFilesOnly",
             },
           },
           python = {

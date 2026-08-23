@@ -8,8 +8,10 @@ return {
   },
   cmd = "VenvSelect",
   branch = "main",
-  opts = {},
+  opts = {
+    search = {},
+  },
   keys = {
-    { "<leader>vs", "<cmd>VenvSelect<cr>", desc = "Select VirtualEnv" },
+    { "<localleader>vv", "<cmd>VenvSelect<cr>", desc = "Select VirtualEnv" },
   },
 }
