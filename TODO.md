@@ -1,5 +1,3 @@
-pretty typescript errors
-find and replace
 Buffer navigation keymaps for qmd
 Folding support for qmd
 molten checkhealth?
@@ -11,7 +9,5 @@ no function inlining
   python
   lua
 Move export to pyscript to astrolsp or somehow dependent on filetype
-paste over in visual mode
 fix virtual text artifact
-sshfs lsp
 folding errors for .py
