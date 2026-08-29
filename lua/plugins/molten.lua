@@ -1,7 +1,7 @@
 return {
   {
     "benlubas/molten-nvim",
-    lazy = true,
+    ft = { "python", "quarto" },
     version = "^1.0.0", -- pin to latest major version for stability
     dependencies = { "3rd/image.nvim" },
     build = ":UpdateRemotePlugins",
@@ -52,11 +52,13 @@ return {
           )
         end,
         desc = "Initialize Molten (Local Directory Aware)",
+        ft = { "python", "quarto" },
       },
       {
         "<localleader>mo",
         ":noautocmd MoltenEnterOutput<CR>",
         desc = "Enter Molten Output",
+        ft = { "python", "quarto" },
       },
     },
   },

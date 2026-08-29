@@ -2,6 +2,7 @@
 return {
   "GCBallesteros/jupytext.nvim",
   lazy = false,
+  -- ft = { "ipynb" },
   config = function()
     require("jupytext").setup({
       -- Do not put style="quarto" or output_extension="qmd" at the top level.
@@ -29,7 +30,8 @@ return {
         },
       },
     })
-
+  end,
+  init = function()
     -- Track which companion files jupytext.nvim actually created this session,
     -- so we never touch a .qmd that already existed before we opened the notebook.
     local jupytext_created_files = {}
@@ -71,6 +73,7 @@ return {
         vim.fn.system("jupytext --to ipynb:percent " .. file_path)
       end,
       desc = "Export to notebook",
+      ft = "python",
     },
   },
 }

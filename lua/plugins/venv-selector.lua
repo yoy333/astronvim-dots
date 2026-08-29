@@ -12,6 +12,11 @@ return {
     search = {},
   },
   keys = {
-    { "<localleader>vv", "<cmd>VenvSelect<cr>", desc = "Select VirtualEnv" },
+    {
+      "<localleader>vv",
+      "<cmd>VenvSelect<cr>",
+      desc = "Select VirtualEnv",
+      ft = { "python", "quarto" },
+    },
   },
 }

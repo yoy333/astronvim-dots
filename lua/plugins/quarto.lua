@@ -2,7 +2,7 @@ return {
   "quarto-dev/quarto-nvim",
   lazy = true,
   cmd = "RemoteSession",
-  ft = { "markdown", "quarto" },
+  ft = { "quarto" },
   dependencies = {
     "jmbuhr/otter.nvim", -- LSP for embedded code chunks
     "nvim-treesitter/nvim-treesitter", -- already have this via AstroNvim
@@ -26,11 +26,11 @@ return {
   config = function(_, opts)
     require("quarto").setup(opts)
 
-    if vim.bo.filetype == "markdown" then require("quarto").activate() end
+    -- if vim.bo.filetype == "quarto" then require("quarto").activate() end
 
-    -- handle all future markdown buffers
+    -- handle all future quarto buffers
     vim.api.nvim_create_autocmd("FileType", {
-      pattern = "markdown",
+      pattern = "quarto",
       callback = function() require("quarto").activate() end,
     })
 
