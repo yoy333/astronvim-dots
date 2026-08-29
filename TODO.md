@@ -2,7 +2,6 @@ Buffer navigation keymaps for qmd
 Folding support for qmd
 molten checkhealth?
 molten motion to enter output
-upgrade v6
 no function inlining 
   c++
   python
