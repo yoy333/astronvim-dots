@@ -1,6 +1,8 @@
 ---@type LazySpec
 return {
   "uhs-robert/sshfs.nvim",
+  lazy = true,
+  keys = { "<leader>m" },
   opts = {
     -- Refer to the configuration section below
     -- or leave empty for defaults
