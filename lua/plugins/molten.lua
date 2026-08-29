@@ -32,7 +32,7 @@ return {
     keys = {
       {
         -- Change this mapping to whatever you prefer to initialize Molten
-        "<leader>li",
+        "<localleader>mi",
         function()
           local file_dir = vim.fn.expand("%:p:h")
           local project_root = vim.fn.getcwd()
@@ -52,6 +52,11 @@ return {
           )
         end,
         desc = "Initialize Molten (Local Directory Aware)",
+      },
+      {
+        "<localleader>mo",
+        ":noautocmd MoltenEnterOutput<CR>",
+        desc = "Enter Molten Output",
       },
     },
   },

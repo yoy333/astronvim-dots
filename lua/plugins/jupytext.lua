@@ -68,7 +68,7 @@ return {
       "<Localleader>en",
       function()
         local file_path = vim.fn.expand("%:p")
-        vim.fn.system("jupytext --to notebook:percent " .. file_path)
+        vim.fn.system("jupytext --to ipynb:percent " .. file_path)
       end,
       desc = "Export to notebook",
     },
