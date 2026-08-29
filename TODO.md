@@ -3,7 +3,6 @@ Folding support for qmd
 molten checkhealth?
 molten motion to enter output
 upgrade v6
-json motions
 no function inlining 
   c++
   python
@@ -11,3 +10,4 @@ no function inlining
 Move export to pyscript to astrolsp or somehow dependent on filetype
 fix virtual text artifact
 folding errors for .py
+claude code nvim
