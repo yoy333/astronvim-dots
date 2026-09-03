@@ -8,5 +8,4 @@ no function inlining
 Move export to pyscript to astrolsp or somehow dependent on filetype
 fix virtual text artifact
 folding errors for .py
-claude code nvim
 Add support for more terminals
