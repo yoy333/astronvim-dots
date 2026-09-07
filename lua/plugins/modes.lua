@@ -2,5 +2,11 @@ return {
   "mvllow/modes.nvim",
   event = "BufEnter",
   tag = "v0.2.1",
-  config = function() require("modes").setup() end,
+  config = function(_, opts) require("modes").setup(opts) end,
+  opts = {
+    ignore = {
+      "snacks_dashboard",
+      "snacks_picker_input",
+    },
+  },
 }
