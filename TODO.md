@@ -7,5 +7,5 @@ no function inlining
   lua
 Move export to pyscript to astrolsp or somehow dependent on filetype
 fix virtual text artifact
-folding errors for .py
 Add support for more terminals
+Paste over mixin
