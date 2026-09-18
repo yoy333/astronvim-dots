@@ -67,8 +67,7 @@ return {
         -- overrides comment in favor of gcc
         ["<Leader>/"] = false,
 
-        -- will override default keybind: find themes
-        ["<Leader>ft"] = { "<Cmd>TermSelect<CR>", desc = "Find Terminal" },
+        ["<Leader>fs"] = { "<Cmd>TermSelect<CR>", desc = "Find Terminal" },
         ["<Leader>tg"] = {
           function() require("astrocore").toggle_term_cmd("btm") end,
           desc = "ToggleTerm bottom",
@@ -90,8 +89,8 @@ return {
         },
 
         ["<Leader>tt"] = {
-          "<Cmd>ToggleTerm direction=tab<CR>",
-          desc = "ToggleTerm tabbed",
+          "<Cmd>term<CR>",
+          desc = "Term",
         },
 
         -- Map <leader>d to delete to black hole register in normal mode
