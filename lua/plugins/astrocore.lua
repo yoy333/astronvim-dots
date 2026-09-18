@@ -76,10 +76,14 @@ return {
 
         ["<Leader>tc"] = {
           function()
+            -- make sure a plain shell terminal exists first, so the claude
+            -- terminal is never the first one
+            require("toggleterm.terminal").get_or_create_term(1)
+
             require("astrocore").toggle_term_cmd({
               cmd = "claude",
               direction = "float",
-              hidden = false,
+              display_name = "claude",
             })
           end,
           desc = "ToggleTerm claude",
@@ -124,8 +128,15 @@ return {
       },
       t = {
         ["<M-t>"] = {
-          function() require("toggleterm").toggle() end,
-          desc = "ToggleTerm Toggle",
+          function()
+            -- needs to be done this wat so that hidden terminals are toggled
+            -- also needs to ensure that the terminal is toggled, as this is a close only command
+            local terms = require("toggleterm.terminal")
+            local id = terms.get_focused_id()
+            local term = id and terms.get(id, true)
+            if term then term:toggle() end
+          end,
+          desc = "ToggleTerm Toggle Off",
         },
       },
     },
