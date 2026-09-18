@@ -86,7 +86,6 @@ return {
         configuration = {
           updateBuildConfiguration = "automatic",
         },
-        -- filetypes = nil,
       },
       lua_ls = {
         settings = {
@@ -98,7 +97,6 @@ return {
           },
         },
       },
-      -- clangd = { capabilities = { offsetEncoding = "utf-8" } },
     },
     -- customize how language servers are attached
     handlers = {
@@ -142,14 +140,7 @@ return {
           desc = "Declaration of current symbol",
           cond = "textDocument/declaration",
         },
-        ["<Leader>uY"] = {
-          function() require("astrolsp.toggles").buffer_semantic_tokens() end,
-          desc = "Toggle LSP semantic highlight (buffer)",
-          cond = function(client)
-            return client.supports_method("textDocument/semanticTokens/full")
-              and vim.lsp.semantic_tokens ~= nil
-          end,
-        },
+
         ["<Localleader>rr"] = {
           function()
             -- Auto-write current buffer before compiling

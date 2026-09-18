@@ -106,10 +106,10 @@ return {
         ["<leader>s"] = { desc = "system" },
         ["<leader>ss"] = { ":restart<CR>", desc = "restart" },
 
-        ["<leader>st"] = { desc = "tab" },
-        ["<leader>stc"] = { ":tabclose<CR>", desc = "close tab" },
-        ["<leader>stn"] = { ":tabnew<CR>", desc = "new tab" },
-        ["<leader>stt"] = { ":tabnext<CR>", desc = "next tab" },
+        ["<leader>a"] = { desc = "tab" },
+        ["<leader>ac"] = { ":tabclose<CR>", desc = "close tab" },
+        ["<leader>an"] = { ":tabnew<CR>", desc = "new tab" },
+        ["<leader>aa"] = { ":tabnext<CR>", desc = "next tab" },
         ["<leader>sh"] = {
           ":lua Snacks.notifier.show_history()<CR>",
           desc = "show snacks history",
