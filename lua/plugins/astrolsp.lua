@@ -12,7 +12,7 @@ return {
   opts = {
     -- Configuration table of features provided by AstroLSP
     features = {
-      codelens = true, -- enable/disable codelens refresh on start
+      codelens = false, -- enable/disable codelens refresh on start
       inlay_hints = true, -- enable/disable inlay hints on start
       semantic_tokens = true, -- enable/disable semantic token highlighting
       signature_help = true,
@@ -87,6 +87,16 @@ return {
           updateBuildConfiguration = "automatic",
         },
         -- filetypes = nil,
+      },
+      lua_ls = {
+        settings = {
+          Lua = {
+            hint = {
+              enable = true,
+              arrayIndex = "Disable", -- hide the `[1]`, `[2]` index hints in array-like tables
+            },
+          },
+        },
       },
       -- clangd = { capabilities = { offsetEncoding = "utf-8" } },
     },
