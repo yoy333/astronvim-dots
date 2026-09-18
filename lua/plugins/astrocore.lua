@@ -73,6 +73,18 @@ return {
           function() require("astrocore").toggle_term_cmd("btm") end,
           desc = "ToggleTerm bottom",
         },
+
+        ["<Leader>tc"] = {
+          function()
+            require("astrocore").toggle_term_cmd({
+              cmd = "claude",
+              direction = "float",
+              hidden = false,
+            })
+          end,
+          desc = "ToggleTerm claude",
+        },
+
         ["<Leader>tt"] = {
           "<Cmd>ToggleTerm direction=tab<CR>",
           desc = "ToggleTerm tabbed",
@@ -84,27 +96,6 @@ return {
         -- Map x to always delete to black hole
         ["x"] = { '"_x', desc = "Delete char to black hole" },
         -- second key is the lefthand side of the map
-
-        ["<leader>P"] = false,
-
-        -- {
-        --   function()
-        --     _G._paste_over = function(type)
-        --       if type == "char" then
-        --         vim.cmd('normal! `[v`]"_d')
-        --       elseif type == "line" then
-        --         vim.cmd("normal! '[V']\"_d")
-        --       elseif type == "block" then
-        --         vim.cmd('normal! `[\022`]"_d')
-        --       end
-        --       vim.cmd("normal! P")
-        --     end
-        --     vim.o.operatorfunc = "v:lua._paste_over"
-        --     return "g@"
-        --   end,
-        --   expr = true,
-        --   desc = "paste over motion",
-        -- },
 
         ["<leader>pp"] = { ":Lazy<CR>", desc = "Open Lazy UI" },
 
@@ -133,8 +124,8 @@ return {
       },
       t = {
         ["<M-t>"] = {
-          function() vim.cmd("noautocmd ToggleTerm") end,
-          desc = "ToggleTerm Close",
+          function() require("toggleterm").toggle() end,
+          desc = "ToggleTerm Toggle",
         },
       },
     },
