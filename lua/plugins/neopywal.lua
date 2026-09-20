@@ -1,4 +1,4 @@
-if true then return {} end
+-- if true then return {} end
 return {
   "RedsXDD/neopywal.nvim",
   name = "neopywal",
@@ -6,9 +6,7 @@ return {
   priority = 1000,
   opts = {
     use_palette = "wallust",
+    transparent_background = true,
   },
-  config = function(_, opts)
-    require("neopywal").setup(opts)
-    vim.cmd.colorscheme("neopywal")
-  end,
+  config = function(_, opts) require("neopywal").setup(opts) end,
 }

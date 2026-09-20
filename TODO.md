@@ -7,8 +7,5 @@ no function inlining
   lua
 Move export to pyscript to astrolsp or somehow dependent on filetype
 fix virtual text artifact
-Add better keybinds for managing more terminals
 Paste over keybind
-Better tab navigation
 Modes not always disabled on snacks dashboard
-json plugin? localization?
