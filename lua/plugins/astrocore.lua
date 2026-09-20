@@ -140,6 +140,14 @@ return {
       },
     },
 
-    autocmds = {},
+    autocmds = {
+      disable_indent_in_terminal = {
+        {
+          event = "TermOpen",
+          desc = "Disable indent guides in terminal buffers",
+          callback = function(args) vim.b[args.buf].snacks_indent = false end,
+        },
+      },
+    },
   },
 }
