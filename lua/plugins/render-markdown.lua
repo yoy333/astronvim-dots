@@ -7,6 +7,10 @@ return {
   ft = { "markdown", "md" },
   opts = {},
   keys = {
-    { "<leader>sm", ":RenderMarkdown toggle<CR>", desc = "toggle markdown" },
+    {
+      "<localleader>mr",
+      ":RenderMarkdown toggle<CR>",
+      desc = "toggle markdown render",
+    },
   },
 }
