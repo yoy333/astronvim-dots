@@ -1,5 +1,6 @@
 return {
   "mvllow/modes.nvim",
+  enabled = false,
   event = "BufEnter",
   tag = "v0.2.1",
   config = function(_, opts) require("modes").setup(opts) end,
