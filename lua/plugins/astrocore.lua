@@ -67,6 +67,9 @@ return {
         -- overrides comment in favor of gcc
         ["<Leader>/"] = false,
 
+        -- Hide <leader>C from which-key, but keep the force-close function active
+        ["<Leader>C"] = { desc = "which_key_ignore" },
+
         ["<Leader>fs"] = { "<Cmd>TermSelect<CR>", desc = "Find Terminal" },
         ["<Leader>tg"] = {
           function() require("astrocore").toggle_term_cmd("btm") end,
