@@ -52,6 +52,7 @@ return {
           basedpyright = {
             analysis = {
               diagnosticMode = "openFilesOnly",
+              typeCheckingMode = "off",
             },
           },
           python = {

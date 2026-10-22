@@ -37,21 +37,72 @@ return {
           local file_dir = vim.fn.expand("%:p:h")
           local project_root = vim.fn.getcwd()
 
-          -- 1. Temporarily step into the file's directory
+          -- find venv
+          local venv = vim.fs.find(
+            ".venv",
+            { path = project_root, upward = true, type = "directory" }
+          )[1]
+          if not venv then
+            vim.notify(
+              "No .venv found above " .. project_root,
+              vim.log.levels.ERROR
+            )
+            return
+          end
+
+          local python = venv .. "/bin/python"
+          local name =
+            vim.fs.basename(vim.fs.dirname(venv)):gsub("[^%w%.%-_]", "-")
+          local spec = vim.fn.expand("~/.local/share/jupyter/kernels/")
+            .. name:lower()
+
+          if not vim.uv.fs_stat(spec) then
+            vim.fn.system({ python, "-c", "import ipykernel" })
+            if vim.v.shell_error ~= 0 then
+              vim.notify(
+                "Installing ipykernel into " .. venv,
+                vim.log.levels.INFO
+              )
+              vim.fn.system({
+                "uv",
+                "pip",
+                "install",
+                "--python",
+                python,
+                "ipykernel",
+              })
+              if vim.v.shell_error ~= 0 then
+                vim.fn.system({ python, "-m", "pip", "install", "ipykernel" })
+              end
+            end
+            local out = vim.fn.system({
+              python,
+              "-m",
+              "ipykernel",
+              "install",
+              "--user",
+              "--name",
+              name,
+            })
+            if vim.v.shell_error ~= 0 then
+              vim.notify(
+                "Kernel registration failed:\n" .. out,
+                vim.log.levels.ERROR
+              )
+              return
+            end
+          end
+
           vim.cmd("lcd " .. file_dir)
-
-          -- 2. Initialize the kernel where the local files are
-          vim.cmd("MoltenInit")
-
-          -- 3. Instantly snap Neovim back to the project root
+          vim.cmd("MoltenInit " .. name:lower())
           vim.cmd("lcd " .. project_root)
 
           vim.notify(
-            "Molten initialized contextually at file root.",
+            "Molten initialized with kernel " .. name,
             vim.log.levels.INFO
           )
         end,
-        desc = "Initialize Molten (Local Directory Aware)",
+        desc = "Initialize Molten Kernel (Project Root)",
         ft = { "python", "quarto" },
       },
       {
