@@ -152,6 +152,13 @@ return {
           callback = function(args) vim.b[args.buf].snacks_indent = false end,
         },
       },
+      disable_spellcheck_in_terminal = {
+        {
+          event = "TermOpen",
+          desc = "Disable spellcheck in terminal windows",
+          callback = function() vim.opt_local.spell = false end,
+        },
+      },
     },
   },
 }
